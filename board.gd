@@ -48,6 +48,7 @@ var engine: EngineExtension
 var free_kick_hints: Array = [null, null, null, null, null, null, null, null]
 var goal1: Sprite2D
 var goal2: Sprite2D
+var cached_goal_width: int = -1
 
 var player1: Agent = Agent.USER
 var player2: Agent = Agent.AI
@@ -141,6 +142,14 @@ func update_size():
 	var x0 = margin_width + cell_width
 	var y0 = margin_height + cell_height
 	const kgoal = 1 / 128.0
+
+	if goal_width != cached_goal_width:
+		var goal_path = "res://assets/goal/goal_%02d.png" % goal_width
+		if goal1 != null:
+			goal1.texture = load(goal_path)
+		if goal2 != null:
+			goal2.texture = load(goal_path)
+		cached_goal_width = goal_width
 
 	if goal1 != null:
 		goal1.scale = kgoal * Vector2(cell_width, cell_height)
