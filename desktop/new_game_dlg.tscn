@@ -102,16 +102,80 @@ toggle_mode = true
 button_pressed = true
 texture_normal = ExtResource("3_soxl5")
 
-[node name="CenterContrainer2" type="CenterContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HSeparator1" type="HSeparator" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="StartBtn" type="Button" parent="MarginContainer/VBoxContainer/CenterContrainer2"]
+[node name="CenterContainer2" type="CenterContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/CenterContainer2"]
+layout_mode = 2
+columns = 2
+
+[node name="PenaltyLabel" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+layout_mode = 2
+text = "Penalty:"
+
+[node name="PenaltyValue" type="HSlider" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+min_value = 5.0
+max_value = 11.0
+value = 5.0
+tick_count = 7
+ticks_on_borders = true
+ticks_position = 3
+
+[node name="GoalLabel" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+layout_mode = 2
+text = "Goal:"
+
+[node name="GoalValue" type="HSlider" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+min_value = 2.0
+max_value = 10.0
+step = 2.0
+value = 6.0
+tick_count = 5
+ticks_position = 3
+
+[node name="WidthLabel" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+layout_mode = 2
+text = "Width:"
+
+[node name="WidthValue" type="SpinBox" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+layout_mode = 2
+min_value = 12.0
+max_value = 40.0
+step = 2.0
+value = 20.0
+
+[node name="HeightLabel" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+layout_mode = 2
+text = "Height:"
+
+[node name="HeightValue" type="SpinBox" parent="MarginContainer/VBoxContainer/CenterContainer2/GridContainer"]
+layout_mode = 2
+min_value = 12.0
+max_value = 60.0
+step = 2.0
+value = 30.0
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CenterContrainer3" type="CenterContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="StartBtn" type="Button" parent="MarginContainer/VBoxContainer/CenterContrainer3"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme = ExtResource("6_soxl5")
 text = "Start
 "
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer1/HBoxContainer/User1" to="." method="_on_user_1_toggled"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer1/HBoxContainer/Engine1" to="." method="_on_engine_1_toggled"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/TShirt1" to="." method="_on_t_shirt_1_pressed"]
@@ -119,4 +183,8 @@ text = "Start
 [connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/TShirt2" to="." method="_on_t_shirt_2_pressed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer2/HBoxContainer/User2" to="." method="_on_user_2_toggled"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer2/HBoxContainer/Engine2" to="." method="_on_engine_2_toggled"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContrainer2/StartBtn" to="." method="_on_start_btn_pressed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/CenterContainer2/GridContainer/PenaltyValue" to="." method="_on_rule_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/CenterContainer2/GridContainer/GoalValue" to="." method="_on_rule_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/CenterContainer2/GridContainer/WidthValue" to="." method="_on_rule_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/CenterContainer2/GridContainer/HeightValue" to="." method="_on_rule_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContrainer3/StartBtn" to="." method="_on_start_btn_pressed"]

@@ -17,6 +17,14 @@ var alpha_max: float
 var left_first: bool = true
 var random_btn: TextureButton
 
+var board: Board
+
+@onready var penalty_value: HSlider = find_child("PenaltyValue", true, false)
+@onready var goal_value: HSlider = find_child("GoalValue", true, false)
+@onready var width_value: SpinBox = find_child("WidthValue", true, false)
+@onready var height_value: SpinBox = find_child("HeightValue", true, false)
+@onready var start_btn: Button = find_child("StartBtn", true, false)
+
 func _ready():
 	var grid_texture = preload("res://assets/tshirt_grid.png")
 
@@ -52,6 +60,8 @@ func _ready():
 
 	alpha_min = min(user1.modulate.a, engine1.modulate.a, user2.modulate.a, engine2.modulate.a)
 	alpha_max = max(user1.modulate.a, engine1.modulate.a, user2.modulate.a, engine2.modulate.a)
+
+	update_board()
 
 func _on_user_1_toggled(toggled_on: bool) -> void:
 	user1.modulate.a = alpha_max if toggled_on else alpha_min
@@ -108,3 +118,35 @@ func _on_start_btn_pressed() -> void:
 			player2_type = temp
 
 	DesktopMain.new_game(player1_type, player2_type)
+
+func _on_rule_changed(_value: float) -> void:
+	update_board()
+
+func update_board() -> void:
+	if not is_node_ready():
+		return
+
+	if not is_instance_valid(board) or not board.is_inside_tree():
+		board = Board.get_board()
+
+	if board == null:
+		print("QAZWSX: update_board - board not found")
+		return
+
+	var penalty: int = int(penalty_value.value)
+	var goal: int = int(goal_value.value)
+	var width: int = int(width_value.value)
+	var height: int = int(height_value.value)
+
+	print("QAZWSX: update_board - penalty=", penalty, " goal=", goal, " width=", width, " height=", height)
+
+	board.board_width = width
+	board.board_height = height
+	board.goal_width = goal
+	board.free_kick_len = penalty
+	board.new_game()
+	board.update_size()
+
+
+func _on_visibility_changed() -> void:
+	update_board()
