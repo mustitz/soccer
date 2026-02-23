@@ -324,6 +324,8 @@ func draw_markup():
 
 	var px1 = max(x0, gx1 - free_kick_len * cell_width)
 	var pw = cell_width * (2 * free_kick_len + goal_width)
+	if px1 + pw > right_x:
+		pw = right_x - px1
 	var ph = free_kick_len * cell_height
 	draw_rect(Rect2(px1, y0, pw, ph), grid_color, false, border_thick)
 	draw_rect(Rect2(px1, bottom_y, pw, -ph), grid_color, false, border_thick)
