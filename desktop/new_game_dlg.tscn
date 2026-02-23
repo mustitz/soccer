@@ -175,6 +175,13 @@ theme = ExtResource("6_soxl5")
 text = "Start
 "
 
+[node name="CenterContainer4" type="CenterContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ErrorLabel" type="Label" parent="MarginContainer/VBoxContainer/CenterContainer4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer1/HBoxContainer/User1" to="." method="_on_user_1_toggled"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer1/HBoxContainer/Engine1" to="." method="_on_engine_1_toggled"]

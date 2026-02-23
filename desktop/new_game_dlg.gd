@@ -24,6 +24,7 @@ var board: Board
 @onready var width_value: SpinBox = find_child("WidthValue", true, false)
 @onready var height_value: SpinBox = find_child("HeightValue", true, false)
 @onready var start_btn: Button = find_child("StartBtn", true, false)
+@onready var error_label: Label = find_child("ErrorLabel", true, false)
 
 func _ready():
 	var grid_texture = preload("res://assets/tshirt_grid.png")
@@ -122,6 +123,21 @@ func _on_start_btn_pressed() -> void:
 func _on_rule_changed(_value: float) -> void:
 	update_board()
 
+func validate_params(penalty: int, goal: int, width: int, height: int) -> String:
+	var width_lines: int = width + 1
+	var height_lines: int = height + 1
+
+	if goal + 3 > width_lines:
+		return "Goal too wide for field width"
+
+	if penalty >= width_lines >> 1:
+		return "Penalty too large for field width"
+
+	if penalty >= height_lines >> 1:
+		return "Penalty too large for field height"
+
+	return ""
+
 func update_board() -> void:
 	if not is_node_ready():
 		return
@@ -140,11 +156,24 @@ func update_board() -> void:
 
 	print("QAZWSX: update_board - penalty=", penalty, " goal=", goal, " width=", width, " height=", height)
 
+	var error_msg = validate_params(penalty, goal, width, height)
+	if error_msg != "":
+		error_label.text = error_msg
+		start_btn.disabled = true
+		return
+
 	board.board_width = width
 	board.board_height = height
 	board.goal_width = goal
 	board.free_kick_len = penalty
-	board.new_game()
+	var result = board.new_game()
+	if result != 0:
+		error_label.text = "Invalid parameters (error %d)" % result
+		start_btn.disabled = true
+		return
+
+	error_label.text = ""
+	start_btn.disabled = false
 	board.update_size()
 
 

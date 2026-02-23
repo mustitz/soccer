@@ -158,7 +158,7 @@ func update_size():
 
 	queue_redraw()
 
-func new_game():
+func new_game() -> int:
 	var def_profile = {
 		"AI": "mcts",
 		"qthink": 9000000,
@@ -167,7 +167,7 @@ func new_game():
 	var result = engine.new_game(board_width + 1, board_height + 1, goal_width, free_kick_len, def_profile)
 	if result != 0:
 		print("Error starting new game: ", result)
-		return
+		return result
 
 	history.clear()
 	var state = engine.get_game_state()
@@ -183,6 +183,8 @@ func new_game():
 	queue_redraw()
 	start_ai_turn()
 	update_protocol()
+
+	return 0
 
 func debug_new_game_log():
 	if not Platform.DEBUG:
