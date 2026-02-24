@@ -161,5 +161,31 @@ func update_board() -> void:
 	board.update_size()
 
 
+const USER_ICON = preload("res://assets/user.png")
+
+func pick_rival(slot: int):
+	var scene = load("res://desktop/rival_dlg.tscn")
+	var dlg = scene.instantiate()
+	add_child(dlg)
+	dlg.init(self, slot)
+
+func _on_player1_pressed():
+	pick_rival(1)
+
+func _on_player2_pressed():
+	pick_rival(2)
+
+func set_rival(slot: int, rival: Rival):
+	var btn = player1 if slot == 1 else player2
+	var lbl = player1_text if slot == 1 else player2_text
+
+	if slot == 1:
+		rival1 = rival
+	else:
+		rival2 = rival
+
+	btn.texture_normal = rival.avatar if rival else USER_ICON
+	lbl.text = rival.name if rival else "User"
+
 func _on_visibility_changed() -> void:
 	update_board()

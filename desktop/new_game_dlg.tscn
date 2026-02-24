@@ -166,9 +166,11 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer1/HBoxContainer/Player1" to="." method="_on_player1_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/TShirt1" to="." method="_on_t_shirt_1_pressed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/RandomBtn" to="." method="_on_random_btn_toggled"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/TShirt2" to="." method="_on_t_shirt_2_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer1/HBoxContainer/VBoxContainer2/HBoxContainer/Player2" to="." method="_on_player2_pressed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/CenterContainer2/GridContainer/PenaltyValue" to="." method="_on_rule_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/CenterContainer2/GridContainer/GoalValue" to="." method="_on_rule_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/CenterContainer2/GridContainer/WidthValue" to="." method="_on_rule_changed"]

@@ -1,7 +1,15 @@
-[gd_resource type="Theme" format=3 uid="uid://ko3jble1mxf0"]
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ko3jble1mxf0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
 
 [resource]
 default_font_size = 32
 Button/font_sizes/font_size = 32
 Label/font_sizes/font_size = 32
 Label/fonts/font = null
+CardName/base_type = &"Label"
+CardName/font_sizes/font_size = 16
+CardRating/base_type = &"Label"
+CardRating/font_sizes/font_size = 12
+Panel/styles/panel = SubResource("StyleBoxFlat_panel")
