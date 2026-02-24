@@ -167,13 +167,26 @@ func update_size():
 
 	queue_redraw()
 
-func new_game() -> int:
-	var def_profile = {
-		"AI": "mcts",
-		"qthink": 9000000,
-		"C": 1.1
-	}
-	var result = engine.new_game(board_width + 1, board_height + 1, goal_width, free_kick_len, def_profile)
+func new_game(rival1: Rival = null, rival2: Rival = null) -> int:
+	player1 = GameTypes.Agent.USER if rival1 == null else GameTypes.Agent.AI
+	player2 = GameTypes.Agent.USER if rival2 == null else GameTypes.Agent.AI
+
+	var ai_profile: Dictionary
+	if rival1 and rival2:
+		print("WARNING: AI vs AI with different profiles not implemented, using first AI")
+		ai_profile = rival1.ai_settings
+	elif rival1:
+		ai_profile = rival1.ai_settings
+	elif rival2:
+		ai_profile = rival2.ai_settings
+	else:
+		ai_profile = {
+			"AI": "mcts",
+			"qthink": 9000000,
+			"C": 1.1
+		}
+
+	var result = engine.new_game(board_width + 1, board_height + 1, goal_width, free_kick_len, ai_profile)
 	if result != 0:
 		print("Error starting new game: ", result)
 		return result

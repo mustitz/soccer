@@ -16,14 +16,10 @@ func _ready():
 
 	set_scene("res://desktop/main_menu.tscn")
 
-static func new_game(first_player: GameTypes.Agent, second_player: GameTypes.Agent):
+static func new_game(rival1: Rival, rival2: Rival):
 	var desktop_main = Engine.get_main_loop().get_first_node_in_group("desktop_main")
 	var board = desktop_main.get_node("HSplitContainer/ScrollContainer/CenterContainer/Board")
-
-	board.player1 = first_player
-	board.player2 = second_player
-	board.new_game()
-
+	board.new_game(rival1, rival2)
 	set_scene("res://protocol.tscn")
 
 static func set_scene(scene_path: String):
@@ -35,3 +31,4 @@ static func set_scene(scene_path: String):
 	var scene = load(scene_path)
 	var instance = scene.instantiate()
 	panel.call_deferred("add_child", instance)
+	return instance
