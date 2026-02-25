@@ -40,6 +40,12 @@ const DELTA_DIR: Array[Vector2i] = [
 	Vector2i(-1,  0),  # DIRECTION_W  = 7
 ]
 
+const DEF_PROFILE: Dictionary = {
+	"AI": "mcts",
+	"qthink": 9000000,
+	"C": 1.1
+}
+
 var history: Array[GameStep] = []
 var center: Vector2i
 var ihistory: int = -1
@@ -83,12 +89,22 @@ func get_current_agent() -> Agent:
 			return Agent.NONE
 
 func start_ai_turn():
-	var agent = get_current_agent()
-	if agent != Agent.AI:
+	var state = engine.get_game_state()
+	if state.status != engine.GAME_IN_PROGRESS:
 		return
 
+	var ai_num: int = 1
+	if state.active_player == 1:
+		if player1 != Agent.AI:
+			return
+	if state.active_player == 2:
+		if player2 != Agent.AI:
+			return
+		if player1 == Agent.AI:
+			ai_num = 2
+
 	ai_start_think_time = 0.001 * Time.get_ticks_msec()
-	engine.start_thinking()
+	engine.start_thinking(ai_num)
 
 func flip_y(y: int) -> int:
 	if view == View.FLIPPED:
@@ -171,22 +187,18 @@ func new_game(rival1: Rival = null, rival2: Rival = null) -> int:
 	player1 = GameTypes.Agent.USER if rival1 == null else GameTypes.Agent.AI
 	player2 = GameTypes.Agent.USER if rival2 == null else GameTypes.Agent.AI
 
-	var ai_profile: Dictionary
-	if rival1 and rival2:
-		print("WARNING: AI vs AI with different profiles not implemented, using first AI")
-		ai_profile = rival1.ai_settings
-	elif rival1:
-		ai_profile = rival1.ai_settings
-	elif rival2:
-		ai_profile = rival2.ai_settings
-	else:
-		ai_profile = {
-			"AI": "mcts",
-			"qthink": 9000000,
-			"C": 1.1
-		}
+	var profile: Dictionary = DEF_PROFILE
+	var profile2 = null
 
-	var result = engine.new_game(board_width + 1, board_height + 1, goal_width, free_kick_len, ai_profile)
+	if rival1 and rival2:
+		profile = rival1.ai_settings
+		profile2 = rival2.ai_settings
+	elif rival1:
+		profile = rival1.ai_settings
+	elif rival2:
+		profile = rival2.ai_settings
+
+	var result = engine.new_game(board_width + 1, board_height + 1, goal_width, free_kick_len, profile, profile2)
 	if result != 0:
 		print("Error starting new game: ", result)
 		return result

@@ -151,6 +151,10 @@ public:
             ai->detach();
             ai = nullptr;
         }
+        if (ai2) {
+            ai2->detach();
+            ai2 = nullptr;
+        }
     }
 
     void release() {
@@ -163,7 +167,8 @@ public:
         const int height,
         const int goal_width,
         const int free_kick_len,
-        const Dictionary &profile
+        const Dictionary &profile,
+        const Variant &profile2
     ) {
         auto new_geometry = std::make_shared<StdGeometry>(width, height, goal_width, free_kick_len);
         if (!new_geometry->is_valid()) {
@@ -176,9 +181,23 @@ public:
             return error;
         }
 
+        std::shared_ptr<AI> new_ai2 = nullptr;
+        if (profile2.get_type() == Variant::DICTIONARY) {
+            new_ai2 = AI::create(get_instance_id());
+            error = new_ai2->load(new_geometry, profile2);
+            if (error != OK) {
+                UtilityFunctions::printerr("Failed to load AI2, error: ", error);
+                return error;
+            }
+        } else if (profile2.get_type() != Variant::NIL) {
+            UtilityFunctions::printerr("profile2 must be null or Dictionary, got type: ", profile2.get_type());
+            return ERR_INVALID_PARAMETER;
+        }
+
         release();
         geometry = std::move(new_geometry);
         ai = new_ai;
+        ai2 = new_ai2;
         return OK;
     }
 
@@ -192,18 +211,60 @@ public:
     Error step(int direction) {
         if (!ai) return ERR_UNCONFIGURED;
 
-        return ai->step(direction);
+        Error err = ai->step(direction);
+        if (err != OK) {
+            UtilityFunctions::printerr("step: AI1 failed with error: ", err);
+            return err;
+        }
+
+        if (ai2) {
+            err = ai2->step(direction);
+            if (err != OK) {
+                UtilityFunctions::printerr("step: AI2 desync, failed with error: ", err);
+                return err;
+            }
+        }
+
+        return OK;
     }
 
     Error undo(int count = 1) {
         if (!ai) return ERR_UNCONFIGURED;
 
-        return ai->undo(count);
+        Error err = ai->undo(count);
+        if (err != OK) {
+            UtilityFunctions::printerr("undo: AI1 failed with error: ", err);
+            return err;
+        }
+
+        if (ai2) {
+            err = ai2->undo(count);
+            if (err != OK) {
+                UtilityFunctions::printerr("undo: AI2 desync, failed with error: ", err);
+                return err;
+            }
+        }
+
+        return OK;
     }
 
-    Error start_thinking() {
-        if (!ai) return ERR_UNCONFIGURED;
-        return ai->go() ? OK : ERR_BUSY;
+    Error start_thinking(int player_num = 1) {
+        if (player_num != 1 && player_num != 2) {
+            UtilityFunctions::printerr("start_thinking: invalid player_num: ", player_num, " (must be 1 or 2)");
+            return ERR_INVALID_PARAMETER;
+        }
+
+        std::shared_ptr<AI> target_ai = (player_num == 1) ? ai : ai2;
+        if (!target_ai) {
+            UtilityFunctions::printerr("start_thinking: AI", player_num, " not configured");
+            return ERR_UNCONFIGURED;
+        }
+
+        bool ok = target_ai->go();
+        if (!ok) {
+            UtilityFunctions::printerr("start_thinking: AI", player_num, " is already thinking");
+        }
+        return ok ? OK : ERR_BUSY;
     }
 
     static void _bind_methods() {
@@ -231,17 +292,18 @@ public:
         BIND_ENUM_CONSTANT(QDIRECTIONS);
 
         ClassDB::bind_method(D_METHOD(
-            "new_game", "width", "height", "goal_width", "free_kick_len", "profile"),
+            "new_game", "width", "height", "goal_width", "free_kick_len", "profile", "profile2"),
             &EngineExtension::new_game);
         ClassDB::bind_method(D_METHOD("get_game_state"), &EngineExtension::get_game_state);
         ClassDB::bind_method(D_METHOD("step", "direction"), &EngineExtension::step);
         ClassDB::bind_method(D_METHOD("undo", "count"), &EngineExtension::undo, DEFVAL(1));
-        ClassDB::bind_method(D_METHOD("start_thinking"), &EngineExtension::start_thinking);
+        ClassDB::bind_method(D_METHOD("start_thinking", "player_num"), &EngineExtension::start_thinking, DEFVAL(1));
     }
 
 private:
     std::shared_ptr<Geometry> geometry;
     std::shared_ptr<AI> ai;
+    std::shared_ptr<AI> ai2;
 };
 
 void initialize_engine_extension_module(ModuleInitializationLevel p_level) {
