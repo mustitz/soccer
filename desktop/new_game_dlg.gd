@@ -1,11 +1,11 @@
 extends Control
 
-var player1_index: int = 0
+var player1_index: int = GameTypes.RED_TSHIRT
 var player1: TextureButton
 var atlas1: AtlasTexture
 var tshirt1: TextureButton
 
-var player2_index: int = 1
+var player2_index: int = GameTypes.BLUE_TSHIRT
 var player2: TextureButton
 var atlas2: AtlasTexture
 var tshirt2: TextureButton

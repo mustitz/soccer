@@ -20,7 +20,8 @@ static func new_game(rival1: Rival, rival2: Rival):
 	var desktop_main = Engine.get_main_loop().get_first_node_in_group("desktop_main")
 	var board = desktop_main.get_node("HSplitContainer/ScrollContainer/CenterContainer/Board")
 	board.new_game(rival1, rival2)
-	set_scene("res://protocol.tscn")
+	var protocol = set_scene("res://protocol.tscn")
+	protocol.init(rival1, rival2)
 
 static func set_scene(scene_path: String):
 	var desktop_main = Engine.get_main_loop().get_first_node_in_group("desktop_main")

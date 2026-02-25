@@ -5,6 +5,8 @@ enum Player { RED, BLUE, INACTIVE }
 enum Agent { NONE, USER, AI }
 
 const STEP_NAMES = ["SW", "S", "SE", "E", "NE", "N", "NW", "W"]
+const RED_TSHIRT = 0
+const BLUE_TSHIRT = 1
 
 static func step_name(direction: Direction) -> String:
 	if direction < STEP_NAMES.size():

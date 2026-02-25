@@ -1,7 +1,12 @@
 extends Control
 class_name Protocol
 
+const TSHIRT_GRID = preload("res://assets/tshirt_grid.png")
+const USER_ICON = preload("res://assets/user.png")
+
 var board: Board
+var rival1: Rival = null
+var rival2: Rival = null
 
 @onready var undo_btn: Button = $MarginContainer/VBoxContainer/Tail/UndoBtn
 @onready var first_btn: Button = $MarginContainer/VBoxContainer/Navigator/FirstBtn
@@ -11,13 +16,26 @@ var board: Board
 @onready var next_move_btn: Button = $MarginContainer/VBoxContainer/Navigator/NextMoveBtn
 @onready var last_btn: Button = $MarginContainer/VBoxContainer/Navigator/LastBtn
 @onready var move_grid: MoveGrid = $MarginContainer/VBoxContainer/Panel2/ScrollContainer/MoveGrid
+@onready var shirt1: TextureRect = $MarginContainer/VBoxContainer/Head/Half1/Player1Box/Shirt1
+@onready var avatar1: TextureRect = $MarginContainer/VBoxContainer/Head/Half1/Player1Box/Avatar1
+@onready var name1: Label = $MarginContainer/VBoxContainer/Head/Half1/Player1Box/Info1/Name1
+@onready var rating1: Label = $MarginContainer/VBoxContainer/Head/Half1/Player1Box/Info1/Rating1
+@onready var shirt2: TextureRect = $MarginContainer/VBoxContainer/Head/Half2/Player2Box/Shirt2
+@onready var avatar2: TextureRect = $MarginContainer/VBoxContainer/Head/Half2/Player2Box/Avatar2
+@onready var name2: Label = $MarginContainer/VBoxContainer/Head/Half2/Player2Box/Info2/Name2
+@onready var rating2: Label = $MarginContainer/VBoxContainer/Head/Half2/Player2Box/Info2/Rating2
 
 func _ready():
 	add_to_group("protocol")
+	setup_player_info()
 	update()
 
 static func get_protocol() -> Protocol:
 	return GameTypes.get_singleton_from_group("protocol") as Protocol
+
+func init(r1: Rival, r2: Rival):
+	rival1 = r1
+	rival2 = r2
 
 func update_board() -> bool:
 	if not is_instance_valid(board) or not board.is_inside_tree():
@@ -149,6 +167,23 @@ func _on_next_move_btn_pressed() -> void:
 		current_idx = -1
 
 	set_ihistory(current_idx)
+
+func create_tshirt(tshirt_index: int) -> AtlasTexture:
+	var atlas = AtlasTexture.new()
+	atlas.atlas = TSHIRT_GRID
+	atlas.region = Rect2(tshirt_index * 64, tshirt_index * 80, 64, 80)
+	return atlas
+
+func setup_player_info():
+	shirt1.texture = create_tshirt(GameTypes.RED_TSHIRT)
+	avatar1.texture = rival1.avatar if rival1 else USER_ICON
+	name1.text = rival1.name if rival1 else "User"
+	rating1.text = str(rival1.rating) if rival1 else " -"
+
+	shirt2.texture = create_tshirt(GameTypes.BLUE_TSHIRT)
+	avatar2.texture = rival2.avatar if rival2 else USER_ICON
+	name2.text = rival2.name if rival2 else "User"
+	rating2.text = str(rival2.rating) if rival2 else " -"
 
 func _on_debug_btn_pressed() -> void:
 	if not update_board():

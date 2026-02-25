@@ -33,6 +33,60 @@ layout_mode = 2
 [node name="Head" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 
+[node name="Half1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Player1Box" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Head/Half1"]
+layout_mode = 2
+
+[node name="Shirt1" type="TextureRect" parent="MarginContainer/VBoxContainer/Head/Half1/Player1Box"]
+custom_minimum_size = Vector2(64, 80)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Avatar1" type="TextureRect" parent="MarginContainer/VBoxContainer/Head/Half1/Player1Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Info1" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Head/Half1/Player1Box"]
+layout_mode = 2
+
+[node name="Name1" type="Label" parent="MarginContainer/VBoxContainer/Head/Half1/Player1Box/Info1"]
+layout_mode = 2
+
+[node name="Rating1" type="Label" parent="MarginContainer/VBoxContainer/Head/Half1/Player1Box/Info1"]
+layout_mode = 2
+
+[node name="Half2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Player2Box" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Head/Half2"]
+layout_mode = 2
+
+[node name="Shirt2" type="TextureRect" parent="MarginContainer/VBoxContainer/Head/Half2/Player2Box"]
+custom_minimum_size = Vector2(64, 80)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Avatar2" type="TextureRect" parent="MarginContainer/VBoxContainer/Head/Half2/Player2Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Info2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Head/Half2/Player2Box"]
+layout_mode = 2
+
+[node name="Name2" type="Label" parent="MarginContainer/VBoxContainer/Head/Half2/Player2Box/Info2"]
+layout_mode = 2
+
+[node name="Rating2" type="Label" parent="MarginContainer/VBoxContainer/Head/Half2/Player2Box/Info2"]
+layout_mode = 2
+
 [node name="Panel2" type="Panel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
