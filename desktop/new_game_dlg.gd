@@ -15,6 +15,7 @@ var random_btn: TextureButton
 
 var rival1: Rival
 var rival2: Rival
+var my_params: Dictionary = {}
 
 var board: Board
 
@@ -61,11 +62,37 @@ func _ready():
 	else:
 		player2_text.text = "User"
 
+	set_params(my_params)
 	update_board()
 
-func init(r1: Rival, r2: Rival):
+func init(r1: Rival, r2: Rival, params: Dictionary = {}):
 	rival1 = r1
 	rival2 = r2
+	my_params = params
+
+func set_params(params: Dictionary):
+	if params.has("random"):
+		random_btn.button_pressed = params["random"]
+	if params.has("left_first"):
+		left_first = params["left_first"]
+	if params.has("penalty"):
+		penalty_value.value = params["penalty"]
+	if params.has("goal"):
+		goal_value.value = params["goal"]
+	if params.has("width"):
+		width_value.value = params["width"]
+	if params.has("height"):
+		height_value.value = params["height"]
+
+func get_params() -> Dictionary:
+	return {
+		"random": random_btn.button_pressed,
+		"left_first": left_first,
+		"penalty": int(penalty_value.value),
+		"goal": int(goal_value.value),
+		"width": int(width_value.value),
+		"height": int(height_value.value)
+	}
 
 func update_t_shirt():
 	if random_btn.button_pressed:
@@ -99,10 +126,12 @@ func _on_start_btn_pressed() -> void:
 	if random_btn.button_pressed and randf() < 0.5:
 		as_is = not as_is
 
+	var params = get_params()
+
 	if as_is:
-		DesktopMain.new_game(rival1, rival2)
+		DesktopMain.new_game(rival1, rival2, params)
 	else:
-		DesktopMain.new_game(rival2, rival1)
+		DesktopMain.new_game(rival2, rival1, params)
 
 func _on_rule_changed(_value: float) -> void:
 	update_board()

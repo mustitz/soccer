@@ -150,7 +150,8 @@ func _draw():
 	var qrows: int = floori(0.5 * (qmoves + 1))
 
 	var state = board.engine.get_game_state()
-	var game_finished: bool = state.status != board.engine.GAME_IN_PROGRESS
+	var is_resign: bool = board.player1 == GameTypes.Agent.NONE and board.player2 == GameTypes.Agent.NONE
+	var game_finished: bool = state.status != board.engine.GAME_IN_PROGRESS or is_resign
 	var total_rows: int = qrows + (1 if game_finished else 0)
 	custom_minimum_size.y = total_rows * row_height + BOTTOM_MARGIN * row_height
 
@@ -221,7 +222,12 @@ func _draw():
 				scroller.set_deferred("scroll_vertical", target_y)
 
 	if game_finished:
-		var text: String = "1-0" if state.result > 0 else "0-1"
+		var result: int
+		if is_resign:
+			result = -1 if state.active_player == 1 else 1
+		else:
+			result = state.result
+		var text: String = "1-0" if result > 0 else ("0-1" if result < 0 else "0-0")
 		var width: float = str_width(text)
 		var x: float = (size.x - width) / 2
 		var y: float = qrows * row_height + (row_height + font_height) / 2

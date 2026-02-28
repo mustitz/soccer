@@ -7,8 +7,12 @@ const USER_ICON = preload("res://assets/user.png")
 var board: Board
 var rival1: Rival = null
 var rival2: Rival = null
+var my_params: Dictionary = {}
 
-@onready var undo_btn: Button = $MarginContainer/VBoxContainer/Tail/UndoBtn
+@onready var resign_btn: Button = $MarginContainer/VBoxContainer/Tail/Half1/ResignBtn
+@onready var new_game_btn: Button = $MarginContainer/VBoxContainer/Tail/Half1/NewGameBtn
+@onready var undo_btn: Button = $MarginContainer/VBoxContainer/Tail/Half2/UndoBtn
+@onready var menu_btn: Button = $MarginContainer/VBoxContainer/Tail/Half2/MenuBtn
 @onready var first_btn: Button = $MarginContainer/VBoxContainer/Navigator/FirstBtn
 @onready var prev_move_btn: Button = $MarginContainer/VBoxContainer/Navigator/PrevMoveBtn
 @onready var prev_step_btn: Button = $MarginContainer/VBoxContainer/Navigator/PrevStepBtn
@@ -33,9 +37,10 @@ func _ready():
 static func get_protocol() -> Protocol:
 	return GameTypes.get_singleton_from_group("protocol") as Protocol
 
-func init(r1: Rival, r2: Rival):
+func init(r1: Rival, r2: Rival, params: Dictionary = {}):
 	rival1 = r1
 	rival2 = r2
+	my_params = params
 
 func update_board() -> bool:
 	if not is_instance_valid(board) or not board.is_inside_tree():
@@ -64,6 +69,18 @@ func update():
 
 	move_grid.update()
 
+	var state = board.engine.get_game_state()
+	var is_resign = board.player1 == GameTypes.Agent.NONE and board.player2 == GameTypes.Agent.NONE
+	var is_finished = state.status != board.engine.GAME_IN_PROGRESS or is_resign
+	var is_ai_vs_ai = rival1 != null and rival2 != null
+
+	var show_game_btns = is_finished or is_ai_vs_ai
+	resign_btn.visible = not show_game_btns
+	undo_btn.visible = not show_game_btns
+	new_game_btn.visible = show_game_btns
+	menu_btn.visible = show_game_btns
+	resign_btn.disabled = is_resign_disabled()
+
 func set_ihistory(new_ihistory: int) -> void:
 	board.ihistory = new_ihistory
 	board.queue_redraw()
@@ -83,6 +100,15 @@ func is_undo_disabled() -> bool:
 
 	var last_step = board.history[qsteps - 1]
 	return last_step.player != player
+
+func is_resign_disabled() -> bool:
+	var agent = board.get_current_agent()
+	return agent != GameTypes.Agent.USER
+
+func _on_resign_btn_pressed() -> void:
+	if not update_board():
+		return
+	board.resign()
 
 func _on_undo_btn_pressed() -> void:
 	if not update_board():
@@ -185,9 +211,13 @@ func setup_player_info():
 	name2.text = rival2.name if rival2 else "User"
 	rating2.text = str(rival2.rating) if rival2 else " -"
 
-func _on_debug_btn_pressed() -> void:
-	if not update_board():
-		return
+func _on_new_game_btn_pressed() -> void:
+	if update_board():
+		board.stop_game()
+	var scene = DesktopMain.set_scene("res://desktop/new_game_dlg.tscn")
+	scene.init(rival1, rival2, my_params)
 
-	board.ihistory = 0 if board.ihistory != 0 else -1
-	board.queue_redraw()
+func _on_menu_btn_pressed() -> void:
+	if update_board():
+		board.clear_board()
+	DesktopMain.set_scene("res://desktop/main_menu.tscn")

@@ -75,6 +75,20 @@ func update_protocol() -> bool:
 		protocol.update()
 	return protocol != null
 
+func stop_game():
+	player1 = Agent.NONE
+	player2 = Agent.NONE
+
+func clear_board():
+	stop_game()
+	history.clear()
+	ihistory = -1
+	queue_redraw()
+
+func resign():
+	stop_game()
+	update_protocol()
+
 func get_current_agent() -> Agent:
 	var state = engine.get_game_state()
 	if state.status != engine.GAME_IN_PROGRESS:
@@ -696,6 +710,11 @@ func do_move(direction: int):
 	update_protocol()
 
 func _on_thinking_done(direction: int):
+	var agent = get_current_agent()
+	if agent == Agent.NONE:
+		print("Ignore thinking_done, game over")
+		return
+
 	var state = engine.get_game_state()
 	var is_free_kick: bool = state.move_state == engine.MOVE_STATE_FREE_KICK
 	var factor: float = 2.0 if is_free_kick else 1.0
@@ -707,6 +726,11 @@ func _on_thinking_done(direction: int):
 	if think_duration < limit:
 		var relax: float = limit - think_duration
 		await get_tree().create_timer(relax).timeout
+
+	agent = get_current_agent()
+	if agent == Agent.NONE:
+		print("Ignore thinking_done, game over after delay")
+		return
 
 	do_move(direction)
 

@@ -140,16 +140,34 @@ text = ">|"
 [node name="Tail" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="UndoBtn" type="Button" parent="MarginContainer/VBoxContainer/Tail"]
+[node name="Half1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Tail"]
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="ResignBtn" type="Button" parent="MarginContainer/VBoxContainer/Tail/Half1"]
+layout_mode = 2
+text = "Resign"
+
+[node name="NewGameBtn" type="Button" parent="MarginContainer/VBoxContainer/Tail/Half1"]
+layout_mode = 2
+text = "New Game"
+
+[node name="Half2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Tail"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="UndoBtn" type="Button" parent="MarginContainer/VBoxContainer/Tail/Half2"]
+layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("1_p0q73")
 text = "Undo"
 
-[node name="DebugBtn" type="Button" parent="MarginContainer/VBoxContainer/Tail"]
+[node name="MenuBtn" type="Button" parent="MarginContainer/VBoxContainer/Tail/Half2"]
 layout_mode = 2
-text = "Debug"
+text = "Menu"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Navigator/FirstBtn" to="." method="_on_first_btn_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Navigator/PrevMoveBtn" to="." method="_on_prev_move_btn_pressed"]
@@ -157,5 +175,7 @@ text = "Debug"
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Navigator/NextStepBtn" to="." method="_on_next_step_btn_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Navigator/NextMoveBtn" to="." method="_on_next_move_btn_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Navigator/LastBtn" to="." method="_on_last_btn_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Tail/UndoBtn" to="." method="_on_undo_btn_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Tail/DebugBtn" to="." method="_on_debug_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Tail/Half1/ResignBtn" to="." method="_on_resign_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Tail/Half1/NewGameBtn" to="." method="_on_new_game_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Tail/Half2/UndoBtn" to="." method="_on_undo_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Tail/Half2/MenuBtn" to="." method="_on_menu_btn_pressed"]
