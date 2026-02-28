@@ -22,6 +22,7 @@ env.VariantDir(build_dn, '3-football-on-paper/sources', duplicate=0)
 ais = [
     'mcts/ai.c',
     'mcts/dev-0003.c',
+    'mcts/dev-0027.c',
     'random-ai.c',
 ]
 
