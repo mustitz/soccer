@@ -77,7 +77,7 @@ static func _populate() -> void:
 	r2.bio = "Decent skills, good practice"
 	r2.avatar = get_avatar(1, 2)
 	r2.rating = 1200
-	r2.ai_settings = {"AI": "mcts", "qthink": 5000000, "C": 1.0}
+	r2.ai_settings = {"AI": "dev_0027", "qthink": 5000000, "C": 1.0}
 	register(r2)
 
 	var r3 = Rival.new()
@@ -86,7 +86,7 @@ static func _populate() -> void:
 	r3.bio = "Strong opponent, tough challenge"
 	r3.avatar = get_avatar(3, 1)
 	r3.rating = 1500
-	r3.ai_settings = {"AI": "mcts", "qthink": 9000000, "C": 1.1}
+	r3.ai_settings = {"AI": "dev_0027", "qthink": 9000000, "C": 1.1}
 	register(r3)
 
 	var r4 = Rival.new()
@@ -95,5 +95,5 @@ static func _populate() -> void:
 	r4.bio = "Top player, very difficult to win"
 	r4.avatar = get_avatar(3, 0)
 	r4.rating = 1800
-	r4.ai_settings = {"AI": "mcts", "qthink": 15000000, "C": 1.2}
+	r4.ai_settings = {"AI": "dev_0027", "qthink": 15000000, "C": 1.2}
 	register(r4)

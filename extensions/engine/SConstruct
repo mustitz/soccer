@@ -53,6 +53,7 @@ sources = [
     f"{build_dn}/enginelib.c",
     f"{build_dn}/mcts/ai.c",
     f"{build_dn}/mcts/dev-0003.c",
+    f"{build_dn}/mcts/dev-0027.c",
     f"{build_dn}/random-ai.c",
     ]
 
